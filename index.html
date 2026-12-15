@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ponulyam.hub - Магазин игр</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #171923;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Шапка сайта */
+        header {
+            background-color: #222636;
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #4d8dff;
+            font-size: 27px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        nav a:hover {
+            color: #4d8dff;
+        }
+
+        .cart {
+            color: #4d8dff;
+            font-weight: bold;
+        }
+
+        /* Главный блок */
+        .main-banner {
+            background-color: #252d42;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .main-banner h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .main-banner p {
+            color: #c5c9d5;
+            margin-bottom: 25px;
+        }
+
+        .main-banner a {
+            display: inline-block;
+            background-color: #3978ed;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .main-banner a:hover {
+            background-color: #255fc9;
+        }
+
+        /* Каталог игр */
+        .games-section {
+            padding: 50px 0;
+        }
+
+        .games-section h2 {
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .game-card {
+            background-color: #252a3b;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #353c50;
+        }
+
+        .game-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 18px;
+        }
+
+        .game-info h3 {
+            margin-bottom: 10px;
+            font-size: 21px;
+        }
+
+        .game-info p {
+            color: #b7bdcc;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .price {
+            color: #65a0ff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .buy-button {
+            display: block;
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #3978ed;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .buy-button:hover {
+            background-color: #255fc9;
+        }
+
+        /* О магазине */
+        .about-section {
+            background-color: #222636;
+            padding: 45px 0;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-section p {
+            color: #c5c9d5;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* Контакты */
+        .contacts-section {
+            padding: 50px 0;
+        }
+
+        .contacts-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .contacts-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contacts-info p {
+            margin-bottom: 15px;
+            color: #c5c9d5;
+        }
+
+        .contacts-info a {
+            color: #65a0ff;
+            text-decoration: none;
+        }
+
+        .contact-form {
+            background-color: #252a3b;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background-color: #171923;
+            border: 1px solid #454d64;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .contact-form textarea {
+            height: 100px;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 12px;
+            background-color: #3978ed;
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: #222636;
+            text-align: center;
+            padding: 20px;
+            color: #aab0c0;
+        }
+
+        /* Адаптация */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contacts-content {
+                grid-template-columns: 1fr;
+            }
+
+            .main-banner h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+
+            <a href="#" class="logo">ponulyam.hub</a>
+
+            <nav>
+                <a href="#home">Главная</a>
+                <a href="#games">Игры</a>
+                <a href="#about">О нас</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+
+            <div class="cart">
+                🛒 Корзина: <span id="cart-count">0</span>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Главный блок -->
+    <section class="main-banner" id="home">
+        <div class="container">
+
+            <h1>Добро пожаловать в ponulyam.hub!</h1>
+
+            <p>
+                Покупай любимые игры по доступным ценам.
+                Выбирай, играй и получай удовольствие!
+            </p>
+
+            <a href="#games">Посмотреть игры</a>
+
+        </div>
+    </section>
+
+    <!-- Каталог игр -->
+    <section class="games-section" id="games">
+        <div class="container">
+
+            <h2>Популярные игры</h2>
+
+            <div class="games-grid">
+
+                <!-- Cyberpunk 2077 -->
+                <div class="game-card">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+                        alt="Cyberpunk 2077">
+
+                    <div class="game-info">
+                        <h3>Cyberpunk 2077</h3>
+                        <p>Футуристический открытый мир и захватывающий сюжет.</p>
+                        <span class="price">12 000 ₸</span>
+
+                        <button class="buy-button" onclick="buyGame()">
+                            Купить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Silent Hill 2 -->
+                <div class="game-card">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2124490/header.jpg"
+                        alt="Silent Hill 2">
+
+                    <div class="game-info">
+                        <h3>Silent Hill 2</h3>
+                        <p>Психологический хоррор о Джеймсе и загадочном городе Сайлент Хилл.</p>
+                        <span class="price">15 000 ₸</span>
+
+                        <button class="buy-button" onclick="buyGame()">
+                            Купить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Resident Evil 4 -->
+                <div class="game-card">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg"
+                        alt="Resident Evil 4">
+
+                    <div class="game-info">
+                        <h3>Resident Evil 4</h3>
+                        <p>Хоррор, выживание и борьба с опасными врагами.</p>
+                        <span class="price">11 000 ₸</span>
+
+                        <button class="buy-button" onclick="buyGame()">
+                            Купить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dead by Daylight -->
+                <div class="game-card">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/381210/header.jpg"
+                        alt="Dead by Daylight">
+
+                    <div class="game-info">
+                        <h3>Dead by Daylight</h3>
+                        <p>Многопользовательский хоррор с убийцами и выжившими.</p>
+                        <span class="price">5 000 ₸</span>
+
+                        <button class="buy-button" onclick="buyGame()">
+                            Купить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- The Coffin of Andy and Leyley -->
+                <div class="game-card">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2378900/header.jpg"
+                        alt="The Coffin of Andy and Leyley">
+
+                    <div class="game-info">
+                        <h3>The Coffin of Andy and Leyley</h3>
+                        <p>Мрачное приключение о брате и сестре, тайнах и непростых решениях.</p>
+                        <span class="price">4 500 ₸</span>
+
+                        <button class="buy-button" onclick="buyGame()">
+                            Купить
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Garry's Mod -->
+                <div class="game-card">
+                    <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/4000/header.jpg"
+                        alt="Garry's Mod">
+
+                    <div class="game-info">
+                        <h3>Garry's Mod</h3>
+                        <p>Песочница, где можно создавать собственные миры.</p>
+                        <span class="price">2 000 ₸</span>
+
+                        <button class="buy-button" onclick="buyGame()">
+                            Купить
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- О магазине -->
+    <section class="about-section" id="about">
+        <div class="container">
+
+            <h2>О нашем магазине</h2>
+
+            <p>
+                ponulyam.hub — интернет-магазин компьютерных игр.
+                У нас можно найти игры разных жанров:
+                от приключений и экшена до хорроров и стратегий.
+                Мы стараемся предлагать доступные цены
+                и удобный выбор для каждого игрока.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section class="contacts-section" id="contacts">
+        <div class="container">
+
+            <h2>Контакты</h2>
+
+            <div class="contacts-content">
+
+                <div class="contacts-info">
+                    <p>📍 Адрес: Алматы, Казахстан</p>
+
+                    <p>
+                        📞 Телефон:
+                        <a href="tel:+77089310541">+7 708 931 0541</a>
+                    </p>
+
+                    <p>
+                        ✉ Почта:
+                        <a href="mailto:satybaldievt051@gmail.com">
+                            satybaldievt051@gmail.com
+                        </a>
+                    </p>
+
+                    <p>🕒 Работаем: 09:00–21:00</p>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+
+                    <input type="text" id="username"
+                        placeholder="Ваше имя" required>
+
+                    <input type="email" placeholder="Ваша почта" required>
+
+                    <textarea placeholder="Ваше сообщение" required></textarea>
+
+                    <button type="submit">Отправить сообщение</button>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <p>© 2026 ponulyam.hub. Учебный проект.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Добавление игры в корзину
+        let cartCount = 0;
+
+        function buyGame() {
+            cartCount++;
+
+            document.getElementById("cart-count").textContent = cartCount;
+
+            alert("Игра добавлена в корзину!");
+        }
+
+        // Проверка формы
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            let name = document.getElementById("username").value;
+
+            alert("Спасибо за сообщение, " + name + "!");
+
+            this.reset();
+        });
+
+    </script>
+
+</body>
+</html>
